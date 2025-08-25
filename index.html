@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EEKSSO</title>
+  <style>
+    :root{
+      --bg:#0f1115;
+      --panel:#151923;
+      --muted:#8b96a9;
+      --text:#e8eefc;
+      --brand:#00e676;
+      --brand-2:#14b8a6;
+      --accent:#7c3aed;
+      --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:radial-gradient(1300px 800px at 110% -10%, #1c2333 0%, rgba(28,35,51,0) 55%) , var(--bg);
+      color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Noto Sans",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji";line-height:1.55;
+    }
+
+    /* Navbar */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(10,12,18,.75);backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      max-width:1100px;margin:auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 18px;gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .logo{
+      width:38px;height:38px;border-radius:11px;
+      background:conic-gradient(from 210deg at 60% 40%, #00e676, #14b8a6, #7c3aed, #00e676);
+      display:grid;place-items:center;box-shadow:var(--shadow)
+    }
+    .logo span{
+      font-weight:800;font-size:18px;color:#0b0f16;letter-spacing:1px;
+      background:#e8eefc;border-radius:6px;padding:2px 6px;transform:rotate(-6deg);
+    }
+    .brand h1{font-size:18px;margin:0;letter-spacing:.8px}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .select{
+      appearance:none;border:1px solid rgba(255,255,255,.08);background:var(--panel);color:var(--text);
+      padding:10px 12px;border-radius:12px;cursor:pointer
+    }
+    .select{padding-inline:12px 38px;position:relative}
+    .select:after{
+      content:"▾";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)
+    }
+
+    /* Hero */
+    .hero{
+      max-width:1100px;margin:24px auto 6px;padding:0 18px 10px
+    }
+    .hero-card{
+      border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg, rgba(124,58,237,.14), rgba(20,184,166,.08)), var(--panel);
+      padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:center
+    }
+    .hero h2{margin:0 0 6px;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero-img{
+      width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)
+    }
+    .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Products */
+    .grid{
+      max-width:1100px;margin:8px auto 24px;padding:0 18px;
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(232,238,252,.03), transparent), var(--panel);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden
+    }
+    .card-media{
+      width:100%;aspect-ratio:16/9;background:#0e121a;border-bottom:1px solid rgba(255,255,255,.06);
+      display:grid;place-items:center
+    }
+    .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-body{padding:16px}
+    .title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .title h3{margin:0;font-size:18px}
+    .price{font-weight:800}
+    .muted{color:var(--muted);margin-top:6px}
+    .btns{display:flex;gap:10px;margin-top:14px}
+    .btn{
+      flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+      background:#111520;color:var(--text);cursor:pointer;font-weight:700;text-decoration:none;user-select:none
+    }
+    .btn.primary{background:linear-gradient(90deg, var(--brand), var(--brand-2));color:#08120f}
+    .btn:hover{filter:brightness(1.06)}
+    .btn:active{transform:translateY(1px)}
+
+    /* Checkout Modal */
+    .modal{
+      position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);z-index:60
+    }
+    .modal.show{display:grid}
+    .sheet{
+      width:min(560px,92vw);background:var(--panel);border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;padding:16px;box-shadow:var(--shadow)
+    }
+    .sheet h3{margin:0 0 10px}
+    .form{display:grid;gap:12px;margin-top:8px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input, select{
+      width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0f1420;color:var(--text)
+    }
+    .sheet-actions{display:flex;gap:10px;margin-top:12px}
+    .ghost{background:#0f1420;border:1px solid rgba(255,255,255,.1)}
+    .success{background:linear-gradient(90deg, var(--brand), var(--brand-2));color:#08120f;border:none}
+    .note{font-size:12px;color:var(--muted)}
+
+    /* WhatsApp Pulse */
+    .wa{
+      position:fixed;inset-inline-end:16px;inset-block-end:16px;width:60px;height:60px;border-radius:999px;
+      background:#25d366;display:grid;place-items:center;color:#07280f;text-decoration:none;font-weight:900;
+      box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 1.6s infinite;z-index:55
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}
+      70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}
+      100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+    }
+
+    /* Footer */
+    footer{max-width:1100px;margin:0 auto 40px;padding:0 18px;color:var(--muted);font-size:12px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero-card{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="logo"><span>E</span></div>
+        <h1>EEKSSO</h1>
+      </a>
+      <div class="nav-actions">
+        <select id="currency" class="select" title="العملة">
+          <option value="OMR" selected>OMR ﷼ (عُماني)</option>
+          <option value="AED">AED د.إ (الإمارات)</option>
+          <option value="SAR">SAR ر.س (السعودية)</option>
+          <option value="KWD">KWD د.ك (الكويت)</option>
+          <option value="BHD">BHD د.ب (البحرين)</option>
+          <option value="QAR">QAR ر.ق (قطر)</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <h2>Black Ops 6 • رنك مُفعل</h2>
+        <p>خدمات BO6 المختصة بالـ Rank و Game Pass.</p>
+      </div>
+      <div class="hero-img">
+        <img alt="BO6 Rank" src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'>
+            <defs>
+              <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+                <stop stop-color='%2300e676' offset='0'/>
+                <stop stop-color='%2314b8a6' offset='.5'/>
+                <stop stop-color='%237c3aed' offset='1'/>
+              </linearGradient>
+            </defs>
+            <rect width='1600' height='900' fill='%230a0f18'/>
+            <g fill='none' stroke='url(%23g)' stroke-width='6' opacity='.55'>
+              <circle cx='200' cy='200' r='140'/><circle cx='600' cy='400' r='220'/>
+              <circle cx='1000' cy='240' r='160'/><circle cx='1300' cy='600' r='260'/>
+            </g>
+            <text x='50%' y='54%' text-anchor='middle' fill='%23e8eefc' font-size='120' font-family='Arial Black'>BO6 RANK</text>
+          </svg>"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="grid">
+
+    <!-- Product 1 -->
+    <article class="card" data-id="p1">
+      <div class="card-media">
+        <img alt="Smurf + Game Pass" src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'>
+            <rect width='1600' height='900' fill='%230d131d'/>
+            <rect x='80' y='120' width='1440' height='660' rx='28' fill='%23111620' stroke='%23263647' stroke-width='6'/>
+            <text x='50%' y='45%' text-anchor='middle' fill='%23e8eefc' font-size='86' font-family='Arial Black'>Smurf Account</text>
+            <text x='50%' y='60%' text-anchor='middle' fill='%2300e676' font-size='64' font-family='Arial Black'>Game Pass • Rank</text>
+          </svg>"/>
+      </div>
+      <div class="card-body">
+        <div class="title">
+          <h3>حساب سميرف + قيم باس (رانك فعال)</h3>
+          <div class="price"><span data-price="3">3</span> <span class="currency-tag">OMR</span></div>
+        </div>
+        <p class="muted">جاهز للرانك فورًا.</p>
+        <div class="btns">
+          <button class="btn primary buy-now" data-id="p1">شراء الآن</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product 2 -->
+    <article class="card" data-id="p2">
+      <div class="card-media">
+        <img alt="Activate Game Pass (Rank)" src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'>
+            <rect width='1600' height='900' fill='%230d131d'/>
+            <rect x='80' y='120' width='1440' height='660' rx='28' fill='%23111620' stroke='%23263647' stroke-width='6'/>
+            <text x='50%' y='45%' text-anchor='middle' fill='%23e8eefc' font-size='84' font-family='Arial Black'>Activate Game Pass</text>
+            <text x='50%' y='60%' text-anchor='middle' fill='%2300e676' font-size='64' font-family='Arial Black'>On Your Account • Rank</text>
+          </svg>"/>
+      </div>
+      <div class="card-body">
+        <div class="title">
+          <h3>تفعيل قيم باس في حسابك (رانك فعال)</h3>
+          <div class="price"><span data-price="3">3</span> <span class="currency-tag">OMR</span></div>
+        </div>
+        <p class="muted">تفعيل على حسابك الحالي.</p>
+        <div class="btns">
+          <button class="btn primary buy-now" data-id="p2">شراء الآن</button>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <h3>بيانات الطلب</h3>
+      <div class="form">
+        <div class="row">
+          <div>
+            <label>الاسم الكامل</label>
+            <input id="name" placeholder="الاسم" />
+          </div>
+          <div>
+            <label>رقم الهاتف</label>
+            <input id="phone" placeholder="مثال: 9xxxxxxxx" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>الدولة</label>
+            <select id="country">
+              <option value="عُمان">عُمان</option>
+              <option value="الإمارات">الإمارات</option>
+              <option value="السعودية">السعودية</option>
+              <option value="الكويت">الكويت</option>
+              <option value="البحرين">البحرين</option>
+              <option value="قطر">قطر</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label>طريقة التواصل</label>
+            <select id="contactMethod">
+              <option value="whatsapp">واتساب</option>
+              <!-- <option value="email">إيميل</option>
+              <option value="both" selected>كلاهما</option> -->
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>المنتج المطلوب</label>
+          <select id="product">
+            <option value="p1">حساب سميرف + قيم باس (رانك فعال) - 3 OMR</option>
+            <option value="p2">تفعيل قيم باس في حسابك (رانك فعال) - 1 OMR</option>
+          </select>
+        </div>
+        <p class="note">ستتم مراجعة الطلب والتواصل معك.</p>
+      </div>
+      <div class="sheet-actions">
+        <button id="cancelCheckout" class="btn ghost" style="flex:1">رجوع</button>
+        <button id="confirmCheckout" class="btn success" style="flex:2">تأكيد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="wa" id="waFloat" target="_blank" rel="noopener" href="https://wa.me/96899561698?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%2C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20BO6">
+    ✆
+  </a>
+
+  <footer>© EEKSSO</footer>
+
+  <script>
+    const CURRENCY_RATES = {
+      OMR: { symbol: "OMR", mul: 1, suffix: "OMR" },
+      AED: { symbol: "AED", mul: 9.55, suffix: "AED" },
+      SAR: { symbol: "SAR", mul: 9.75, suffix: "SAR" },
+      KWD: { symbol: "KWD", mul: 0.79, suffix: "KWD" },
+      BHD: { symbol: "BHD", mul: 0.98, suffix: "BHD" },
+      QAR: { symbol: "QAR", mul: 9.85, suffix: "QAR" }
+    };
+    const PRODUCTS = {
+      p1: {
+        id: "p1",
+        name: "حساب سميرف + قيم باس (رانك فعال)",
+        basePrice: 3, // OMR
+        img: document.querySelector('[data-id="p1"] .card-media img').src
+      },
+      p2: {
+        id: "p2",
+        name: "تفعيل قيم باس في حسابك (رانك فعال)",
+        basePrice: 1, // OMR
+        img: document.querySelector('[data-id="p2"] .card-media img').src
+      }
+    };
+
+    const currencyEl = document.getElementById('currency');
+    const modal = document.getElementById('modal');
+    const cancelCheckout = document.getElementById('cancelCheckout');
+    const confirmCheckout = document.getElementById('confirmCheckout');
+    const inputName = document.getElementById('name');
+    const inputPhone = document.getElementById('phone');
+    const inputCountry = document.getElementById('country');
+    const contactMethod = document.getElementById('contactMethod');
+    const productSelect = document.getElementById('product');
+
+    let state = {
+      currency: 'OMR',
+      selectedProduct: null
+    };
+
+    function refreshPrices(){
+      document.querySelectorAll('.card').forEach(card=>{
+        const id = card.dataset.id;
+        const priceNode = card.querySelector('[data-price]');
+        const ctag = card.querySelector('.currency-tag');
+        const c = CURRENCY_RATES[state.currency];
+        const unit = (PRODUCTS[id].basePrice * c.mul);
+        priceNode.textContent = unit.toLocaleString(undefined,{maximumFractionDigits:2});
+        ctag.textContent = c.suffix;
+      });
+    }
+
+    function openCheckout(productId){
+      state.selectedProduct = productId;
+      productSelect.value = productId;
+      modal.classList.add('show');
+    }
+    
+    function closeCheckout(){
+      modal.classList.remove('show');
+    }
+
+    function encodeBody(s){ return encodeURIComponent(s).replace(/%0A/g,'%0D%0A'); }
+
+    function confirmOrder(){
+      const name = inputName.value.trim();
+      const phone = inputPhone.value.trim();
+      const country = inputCountry.value;
+      if(!name || !phone){ alert('الرجاء إدخال الاسم ورقم الهاتف'); return; }
+
+      const product = PRODUCTS[state.selectedProduct];
+      const c = CURRENCY_RATES[state.currency];
+      const price = (product.basePrice * c.mul).toLocaleString(undefined,{maximumFractionDigits:2});
+      
+      const lines = [];
+      lines.push(`طلب جديد من EEKSSO`);
+      lines.push(`الاسم: ${name}`);
+      lines.push(`الهاتف: ${phone}`);
+      lines.push(`الدولة: ${country}`);
+      lines.push(`العملة: ${c.suffix}`);
+      lines.push(`المنتج: ${product.name}`);
+      lines.push(`السعر: ${price} ${c.suffix}`);
+      const body = lines.join('\n');
+
+      const want = contactMethod.value;
+      const mailto = `mailto:marwan99.salim@gmail.com?subject=${encodeURIComponent('طلب جديد - EEKSSO')}&body=${encodeBody(body)}`;
+      const waMsg = `https://wa.me/96899561698?text=${encodeBody(body)}`;
+
+      if(want==='email'){ window.open(mailto, '_blank'); }
+      else if(want==='whatsapp'){ window.open(waMsg, '_blank'); }
+      else { window.open(mailto, '_blank'); window.open(waMsg, '_blank'); }
+
+      closeCheckout();
+      inputName.value = ''; inputPhone.value = '';
+    }
+
+    // Events
+    document.querySelectorAll('.buy-now').forEach(btn=>{
+      btn.addEventListener('click', e=> openCheckout(btn.dataset.id));
+    });
+
+    currencyEl.addEventListener('change', e=>{
+      state.currency = e.target.value;
+      refreshPrices();
+    });
+
+    cancelCheckout.addEventListener('click', closeCheckout);
+    confirmCheckout.addEventListener('click', confirmOrder);
+
+    refreshPrices();
+  </script>
+</body>
+</html>
